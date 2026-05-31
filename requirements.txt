@@ -1,0 +1,7 @@
+# Generador de Glosarios Contextuales — deps (sobre el venv compartido de /var/www/chatbot/venv)
+fastapi
+uvicorn
+httpx
+redis>=5.0
+PyMuPDF>=1.27
+python-docx>=1.1
