@@ -25,7 +25,7 @@ from config import (
     SOURCE_LANG_NAME,
     TARGET_LANGS,
 )
-from exporters import to_csv, to_tbx
+from exporters import to_csv, to_tbx, to_xliff
 
 router = APIRouter()
 
@@ -132,4 +132,11 @@ def download(job_id: str, fmt: str):
             media_type="application/xml; charset=utf-8",
             headers={"Content-Disposition": f'attachment; filename="{base}_glosario.tbx"'},
         )
-    raise HTTPException(400, "Formato no soportado. Usa 'csv' o 'tbx'.")
+    if fmt == "xliff":
+        data = to_xliff(terms, job["target_lang"], doc_title=f"Glosario — {base}")
+        return Response(
+            content=data,
+            media_type="application/xliff+xml; charset=utf-8",
+            headers={"Content-Disposition": f'attachment; filename="{base}_glosario.xlf"'},
+        )
+    raise HTTPException(400, "Formato no soportado. Usa 'csv', 'tbx' o 'xliff'.")

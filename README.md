@@ -80,3 +80,17 @@ cd /var/www/gloss-generator
 
 Requiere Redis activo (`redis-server`) y `GROQ_API_KEY` en el entorno o en
 `/var/www/neuralops/.env`.
+
+
+## Formatos de exportación
+
+| Formato | Endpoint | Para qué |
+|---|---|---|
+| **CSV** | `/download/{job}/csv` | Universal: Excel, Google Sheets, importable por casi cualquier CAT |
+| **TBX-Basic** (ISO 30042) | `/download/{job}/tbx` | Estándar de intercambio de **bases terminológicas**: Trados, memoQ |
+| **XLIFF 2.0** (OASIS) | `/download/{job}/xliff` | Estándar de intercambio de **traducción**: cada término llega con su traducción propuesta ya rellena como `<target>`, lista para revisar en Trados, memoQ, OmegaT, Phrase o Smartcat |
+
+La diferencia entre TBX y XLIFF importa en el flujo real de una agencia: TBX
+alimenta el glosario del proyecto, XLIFF entra directo en la cola de trabajo del
+traductor. Los segmentos XLIFF se marcan `state="translated"` y **no**
+`"final"`: la traducción la propone un modelo y necesita revisión humana.
