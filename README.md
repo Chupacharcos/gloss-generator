@@ -8,6 +8,34 @@ un glosario de terminología crítica exportable en **CSV** y **TBX** (ISO 30042
 - **Demo:** https://adrianmoreno-dev.com/demo/gloss-generator
 - **Idiomas:** origen inglés → destino seleccionable (es, fr, de, it, pt)
 
+<!-- LOOP-MAP:START (generado por `php artisan project:loop readme` — no editar a mano) -->
+
+## El bucle que cierra
+
+<p align="center"><img src="https://adrianmoreno-dev.com/bucle/gloss-generator.svg" alt="Mapa del bucle de Generador de Glosarios Contextuales" width="900"></p>
+
+**Para** un traductor con un manual técnico entre manos · **En cada encargo**
+
+| Etapa | Qué pasa | Quién |
+|---|---|---|
+| **1. Disparador** | Me llega un manual técnico y tengo que fijar la terminología antes de traducir nada. | persona |
+| **2. Acción** | Extrae el texto del PDF o DOCX, lo procesa en cola y propone los términos críticos con su contexto. | software |
+| **3. Medición** | Un glosario descargable en CSV y en TBX, el formato que ya lee la herramienta de traducción. | software |
+| **4. Decisión** | Decido qué términos entran en el glosario del proyecto y cuáles sobran. | persona |
+
+### Lo que no hace
+
+- No traduce el documento: solo prepara la terminología para traducirlo.
+- El origen es inglés; el destino se elige entre español, francés, alemán, italiano y portugués.
+- No es instantáneo: el documento entra en una cola y el glosario llega después.
+
+### Por qué está construido así
+
+- **Cola en Redis con consumidor asyncio** en vez de procesar el documento en la propia petición — Un manual de cientos de páginas se lleva por delante la petición HTTP. En cola puedes cerrar la pestaña y volver luego.
+- **Exportar en TBX (ISO 30042)** en vez de exportar solo un CSV — El TBX entra directo en las herramientas de traducción asistida. Un CSV hay que mapearlo campo a campo cada vez.
+
+<!-- LOOP-MAP:END -->
+
 ## Arquitectura
 
 ```
