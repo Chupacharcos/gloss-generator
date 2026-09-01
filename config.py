@@ -21,8 +21,12 @@ for _d in (ARTIFACTS, UPLOAD_DIR, EXPORT_DIR):
 
 # ── Groq ──────────────────────────────────────────────────────────────────--
 GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
-# 70b primero (mejor extracción terminológica), 8b como fallback si 429.
-GROQ_MODELS = ["llama-3.3-70b-versatile", "llama-3.1-8b-instant"]
+# 2026-09-01: Groq retiró la familia Llama (404 model_not_found). Modelos
+# DISTINTOS a los de los agentes de NeuralOps (openai/gpt-oss-*): el límite de
+# tokens/minuto es por modelo, así que separarlos evita que una tarea de fondo
+# deje sin cuota a un visitante. qwen3.8 primero (mejor extracción
+# terminológica), compound-mini como fallback si 429.
+GROQ_MODELS = ["qwen/qwen3.8-27b", "groq/compound-mini"]
 
 
 def _load_groq_key() -> str:
