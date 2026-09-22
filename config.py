@@ -26,7 +26,14 @@ GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
 # tokens/minuto es por modelo, así que separarlos evita que una tarea de fondo
 # deje sin cuota a un visitante. qwen3.8 primero (mejor extracción
 # terminológica), compound-mini como fallback si 429.
-GROQ_MODELS = ["qwen/qwen3.8-27b", "groq/compound-mini"]
+# 2026-09-22: el segundo eslabón era `groq/compound-mini`, que NO existe en
+# el catálogo de la cuenta (404 model_not_found). Desde el barrido del
+# 2026-09-01 —cuando Groq retiró la familia Llama— esta cadena no tenía
+# respaldo real: al primer 429 del primario, la petición fallaba igual.
+# gpt-oss-20b sí existe y es el modelo del chatbot del portfolio: otra demo,
+# no un agente de fondo, así que en el peor caso dos demos comparten un
+# minuto. Lo vigila neuralops/tests/test_llm_aislamiento.py.
+GROQ_MODELS = ["qwen/qwen3.8-27b", "openai/gpt-oss-20b"]
 
 
 def _load_groq_key() -> str:
